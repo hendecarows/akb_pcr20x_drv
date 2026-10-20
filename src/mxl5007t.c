@@ -946,14 +946,14 @@ static void mxl5007t_remove(struct i2c_client *client)
 }
 
 static const struct i2c_device_id mxl5007t_id_table[] = {
-	{ "mxl135rf", 0 },
+	{ "akb_mxl5007t", 0 },
 	{ }
 };
 MODULE_DEVICE_TABLE(i2c, mxl5007t_id_table);
 
 static struct i2c_driver mxl5007t_driver = {
 	.driver = {
-		.name = "mxl135rf",
+		.name = "akb_mxl5007t",
 	},
 	.probe    = mxl5007t_probe,
 	.remove   = mxl5007t_remove,

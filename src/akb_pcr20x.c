@@ -652,10 +652,10 @@ static int akb_pcr20x_frontend_attach_s(struct dvb_usb_adapter *adap)
 		.clk_div = 1,
 	};
 
-	struct i2c_client *demod_clt = dvb_module_probe("tc90522", TC90522_I2C_DEV_SAT, &d->i2c_adap, priv->i2c_addr.demod_s, &priv->config.demod_s);
+	struct i2c_client *demod_clt = dvb_module_probe("akb_tc90522", TC90522_I2C_DEV_SAT, &d->i2c_adap, priv->i2c_addr.demod_s, &priv->config.demod_s);
 
 	if (IS_ERR_OR_NULL(demod_clt) || !priv->config.demod_s.fe) {
-		dev_err(&d->udev->dev, "%s: failed to probe tc90522 ISDB-S demodulator: %ld\n", __func__, demod_clt ? PTR_ERR(demod_clt) : 0);
+		dev_err(&d->udev->dev, "%s: failed to probe akb_tc90522 ISDB-S demodulator: %ld\n", __func__, demod_clt ? PTR_ERR(demod_clt) : 0);
 		priv->i2c_clt.demod_s = NULL;
 		return -ENODEV;
 	}
@@ -668,10 +668,10 @@ static int akb_pcr20x_frontend_attach_s(struct dvb_usb_adapter *adap)
 	adap->fe[0]->ops.set_frontend = akb_pcr20x_set_frontend_s;
 	adap->fe[0]->ops.ts_bus_ctrl = akb_pcr20x_ts_bus_control;
 
-	struct i2c_client *tuner_clt = dvb_module_probe("stv6110a", NULL, priv->config.demod_s.tuner_i2c, priv->i2c_addr.tuner_s, &priv->config.tuner_s);
+	struct i2c_client *tuner_clt = dvb_module_probe("akb_stv6110x", NULL, priv->config.demod_s.tuner_i2c, priv->i2c_addr.tuner_s, &priv->config.tuner_s);
 
 	if (IS_ERR_OR_NULL(tuner_clt)) {
-		dev_err(&d->udev->dev, "%s: failed to probe stv6110a ISDB-S tuner: %ld\n", __func__, tuner_clt ? PTR_ERR(tuner_clt) : 0);
+		dev_err(&d->udev->dev, "%s: failed to probe akb_stv6110x ISDB-S tuner: %ld\n", __func__, tuner_clt ? PTR_ERR(tuner_clt) : 0);
 		priv->i2c_clt.demod_s = NULL;
 		return -ENODEV;
 	}
@@ -707,10 +707,10 @@ static int akb_pcr20x_frontend_attach_t(struct dvb_usb_adapter *adap)
 		.frontend = NULL
 	};
 
-	struct i2c_client *demod_clt = dvb_module_probe("tc90522", TC90522_I2C_DEV_TER, &d->i2c_adap, priv->i2c_addr.demod_t, &priv->config.demod_t);
+	struct i2c_client *demod_clt = dvb_module_probe("akb_tc90522", TC90522_I2C_DEV_TER, &d->i2c_adap, priv->i2c_addr.demod_t, &priv->config.demod_t);
 
 	if (IS_ERR_OR_NULL(demod_clt)) {
-		dev_err(&d->udev->dev, "%s: failed to probe tc90522 ISDB-T demodulator: %ld\n", __func__, demod_clt ? PTR_ERR(demod_clt) : 0);
+		dev_err(&d->udev->dev, "%s: failed to probe akb_tc90522 ISDB-T demodulator: %ld\n", __func__, demod_clt ? PTR_ERR(demod_clt) : 0);
 		priv->i2c_clt.demod_t = NULL;
 		return -ENODEV;
 	}
@@ -723,10 +723,10 @@ static int akb_pcr20x_frontend_attach_t(struct dvb_usb_adapter *adap)
 	adap->fe[1]->ops.set_frontend = akb_pcr20x_set_frontend_t;
 	adap->fe[1]->ops.ts_bus_ctrl = akb_pcr20x_ts_bus_control;
 
-	struct i2c_client *tuner_clt = dvb_module_probe("mxl135rf", NULL, priv->config.demod_t.tuner_i2c, priv->i2c_addr.tuner_t, &priv->config.tuner_t);
+	struct i2c_client *tuner_clt = dvb_module_probe("akb_mxl5007t", NULL, priv->config.demod_t.tuner_i2c, priv->i2c_addr.tuner_t, &priv->config.tuner_t);
 
 	if (IS_ERR_OR_NULL(tuner_clt)) {
-		dev_err(&d->udev->dev, "%s: failed to probe mxl135rf ISDB-T tuner: %ld\n", __func__, tuner_clt ? PTR_ERR(tuner_clt) : 0);
+		dev_err(&d->udev->dev, "%s: failed to probe akb_mxl5007t ISDB-T tuner: %ld\n", __func__, tuner_clt ? PTR_ERR(tuner_clt) : 0);
 		priv->i2c_clt.demod_t = NULL;
 		return -ENODEV;
 	}

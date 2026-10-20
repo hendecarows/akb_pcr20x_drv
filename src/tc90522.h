@@ -19,8 +19,8 @@
 #include <media/dvb_frontend.h>
 
 /* I2C device types */
-#define TC90522_I2C_DEV_SAT "tc90522sat"
-#define TC90522_I2C_DEV_TER "tc90522ter"
+#define TC90522_I2C_DEV_SAT "akb_tc90522sat"
+#define TC90522_I2C_DEV_TER "akb_tc90522ter"
 
 struct tc90522_config {
 	/* [OUT] frontend returned by driver */

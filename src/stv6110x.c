@@ -510,14 +510,14 @@ static void stv6110x_remove(struct i2c_client *client)
 // EXPORT_SYMBOL_GPL(stv6110x_attach);
 
 static const struct i2c_device_id stv6110x_id_table[] = {
-	{ "stv6110a" },
+	{ "akb_stv6110x" },
 	{}
 };
 MODULE_DEVICE_TABLE(i2c, stv6110x_id_table);
 
 static struct i2c_driver stv6110x_driver = {
 	.driver = {
-		.name	= "stv6110a",
+		.name	= "akb_stv6110x",
 		.suppress_bind_attrs = true,
 	},
 	.probe		= stv6110x_probe,
