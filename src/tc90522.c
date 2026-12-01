@@ -22,6 +22,7 @@
 #include <linux/math64.h>
 #include <linux/dvb/frontend.h>
 #include <linux/int_log.h>
+#include "akb_pcr20x_i2c.h"
 #include "tc90522.h"
 
 #define TC90522_I2C_THRU_REG 0xfe
@@ -836,17 +837,14 @@ static const struct i2c_device_id tc90522_id[] = {
 };
 MODULE_DEVICE_TABLE(i2c, tc90522_id);
 
-static struct i2c_driver tc90522_driver = {
+struct i2c_driver akb_tc90522_driver = {
 	.driver = {
 		.name	= "akb_tc90522",
+		.suppress_bind_attrs = true,
 	},
 	.probe		= tc90522_probe,
 	.remove		= tc90522_remove,
 	.id_table	= tc90522_id,
 };
 
-module_i2c_driver(tc90522_driver);
-
-MODULE_DESCRIPTION("Toshiba TC90522 frontend");
 MODULE_AUTHOR("Akihiro TSUKADA");
-MODULE_LICENSE("GPL");

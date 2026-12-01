@@ -42,9 +42,6 @@ load:
 	@sudo modprobe dvb_core
 	@sudo modprobe dvb_usb_v2
 	@echo "Installing $(TARGET)..."
-	@sudo insmod src/akb_stv6110x.ko
-	@sudo insmod src/akb_mxl5007t.ko
-	@sudo insmod src/akb_tc90522.ko
 	@sudo insmod src/$(TARGET).ko
 	@dmesg | tail -n 20
 
@@ -52,8 +49,5 @@ unload:
 	@echo "Removing $(TARGET)..."
 	@sudo rmmod $(TARGET) || true
 	@echo "Unloading dependent modules if not in use..."
-	@sudo rmmod akb_stv6110x || true
-	@sudo rmmod akb_mxl5007t || true
-	@sudo rmmod akb_tc90522 || true
 	@sudo rmmod dvb_usb_v2 || true
 	@dmesg | tail -n 10

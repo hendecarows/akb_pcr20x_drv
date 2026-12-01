@@ -8,6 +8,7 @@
 #include <linux/i2c.h>
 #include <linux/types.h>
 #include <linux/videodev2.h>
+#include "akb_pcr20x_i2c.h"
 #include "tuner-i2c.h"
 #include "mxl5007t.h"
 
@@ -929,6 +930,8 @@ static int mxl5007t_probe(struct i2c_client *client)
 		return -ENODEV;
 	}
 
+	/* The I2C remove callback owns tuner cleanup. */
+	fe->ops.tuner_ops.release = NULL;
 	i2c_set_clientdata(client, fe->tuner_priv);
 
 	dev_info(&client->dev, "%s: mxl5007t tuner probed\n", __func__);
@@ -951,19 +954,15 @@ static const struct i2c_device_id mxl5007t_id_table[] = {
 };
 MODULE_DEVICE_TABLE(i2c, mxl5007t_id_table);
 
-static struct i2c_driver mxl5007t_driver = {
+struct i2c_driver akb_mxl5007t_driver = {
 	.driver = {
 		.name = "akb_mxl5007t",
+		.suppress_bind_attrs = true,
 	},
 	.probe    = mxl5007t_probe,
 	.remove   = mxl5007t_remove,
 	.id_table = mxl5007t_id_table,
 };
 
-module_i2c_driver(mxl5007t_driver);
-
-MODULE_DESCRIPTION("MaxLinear MxL5007T Silicon IC tuner driver");
 MODULE_AUTHOR("Michael Krufky <mkrufky@linuxtv.org>");
 MODULE_AUTHOR("hendecarows");
-MODULE_LICENSE("GPL");
-MODULE_VERSION("0.3");

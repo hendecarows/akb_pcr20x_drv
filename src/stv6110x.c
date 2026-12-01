@@ -16,6 +16,7 @@
 
 #include <media/dvb_frontend.h>
 
+#include "akb_pcr20x_i2c.h"
 #include "dvb_usb.h"
 #include "stv6110x_reg.h"
 #include "stv6110x.h"
@@ -469,6 +470,9 @@ static int stv6110x_probe(struct i2c_client *client)
 
 	i2c_set_clientdata(client, stv6110x);
 
+	/* The I2C remove callback owns tuner cleanup. */
+	config->frontend->ops.tuner_ops.release = NULL;
+
 	/* setup callbacks */
 	config->get_devctl = stv6110x_get_devctl;
 
@@ -515,7 +519,7 @@ static const struct i2c_device_id stv6110x_id_table[] = {
 };
 MODULE_DEVICE_TABLE(i2c, stv6110x_id_table);
 
-static struct i2c_driver stv6110x_driver = {
+struct i2c_driver akb_stv6110x_driver = {
 	.driver = {
 		.name	= "akb_stv6110x",
 		.suppress_bind_attrs = true,
@@ -525,9 +529,5 @@ static struct i2c_driver stv6110x_driver = {
 	.id_table	= stv6110x_id_table,
 };
 
-module_i2c_driver(stv6110x_driver);
-
 MODULE_AUTHOR("Manu Abraham");
 MODULE_AUTHOR("hendecarows");
-MODULE_DESCRIPTION("STV6110A Silicon tuner");
-MODULE_LICENSE("GPL");
