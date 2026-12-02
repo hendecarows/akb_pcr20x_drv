@@ -3,8 +3,4 @@ ifeq ($(DEBUG), 1)
 endif
 
 obj-m += akb_pcr20x.o
-obj-m += stv6110a.o
-obj-m += mxl135rf.o
-
-stv6110a-y := stv6110x.o
-mxl135rf-y := mxl5007t.o
+akb_pcr20x-y := akb_pcr20x_usb.o tc90522.o stv6110x.o mxl5007t.o

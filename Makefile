@@ -41,10 +41,7 @@ load:
 	@echo "Loading dependent modules..."
 	@sudo modprobe dvb_core
 	@sudo modprobe dvb_usb_v2
-	@sudo modprobe tc90522
 	@echo "Installing $(TARGET)..."
-	@sudo insmod src/stv6110a.ko
-	@sudo insmod src/mxl135rf.ko
 	@sudo insmod src/$(TARGET).ko
 	@dmesg | tail -n 20
 
@@ -52,8 +49,5 @@ unload:
 	@echo "Removing $(TARGET)..."
 	@sudo rmmod $(TARGET) || true
 	@echo "Unloading dependent modules if not in use..."
-	@sudo rmmod stv6110a || true
-	@sudo rmmod mxl135rf || true
-	@sudo rmmod tc90522 || true
 	@sudo rmmod dvb_usb_v2 || true
 	@dmesg | tail -n 10
